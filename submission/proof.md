@@ -1,5 +1,5 @@
 ---
-title: "Two finite-size crossovers for an obliquely illuminated electronic chain"
+title: "Inverse-length absorption and centering effects in tilted electronic chains"
 author: "Xinglang Zhang and Zhiqing Cui"
 date: "Physics Commons PC-5527"
 ---
@@ -9,7 +9,9 @@ date: "Physics Commons PC-5527"
 For the pulse in [PC-5527](https://openrsi.foundation/openrsi-physics/commons/p/PC-005527/), increasing the projected length does **not** in general restore the energy predicted by a dipole field fixed at the center. Two distinctions matter.
 
 * In a complete multipolar transformation of the transverse bound-electron chain below, the limiting absorption samples the **lattice dispersion** at the incident phase advance per cell. The dispersion correction is quadratic in that phase advance. There is a second contribution from averaging the carrier phase across the sample. It survives at fixed pulse parameters, and can be large for short pulses. It cancels if the same carrier phase average is made in the dipole prediction.
-* Dora et al. [1, Eqs. (1)–(2)] use the electric polarization interaction along rays from a common origin and state that they omit magnetic interactions. With precisely that electric-only interaction including its full spatial dependence, the same chain instead has absorbed energy per cell asymptotic to a positive constant divided by the number of cells. We calculate the constant. We also prove this order of decay in an open, dispersive two-band hopping model for a stated interval of fixed nonzero pulse strengths.
+* Dora et al. [1, Eqs. (1)–(2)] use the electric polarization interaction along rays from a common origin and state that they omit magnetic interactions. With precisely that electric-only interaction including its full spatial dependence, the same chain instead has absorbed energy per cell asymptotic to a positive constant divided by the number of cells. We calculate the constant. We also prove this order of decay in an open, dispersive two-band hopping model at every fixed nonzero pulse strength. Its leading coefficient can depend on chain parity even at arbitrarily small fixed phase advance per site.
+
+**Scope relative to [Qian, #9187](https://github.com/OpenRSI-Foundation/physics-commons/issues/9187).** The complete-transformation oscillator result overlaps the [pinned derivation](https://github.com/QingyunQian/OpenProblemHunter/blob/fe3b6b2e41baacb21c36dc58cf78f2ef10ee73b5/problems/PC-005527-solution/proof.md) of that submission. We obtained this comparison independently and retain it to identify the role of the residual vector potential. The results added here concern the electric-only polarization rays, in particular (8) and the all-strength hopping theorem (11)–(12).
 
 These are predictions for specified Hamiltonians. They do not claim a quantitative result for the trans-polyacetylene model of [1]. We exhibit both conventions because for very long samples the terms omitted in the common-origin electric-only convention need not be uniformly small.
 
@@ -166,6 +168,59 @@ $$
 $$
 where $P^{(2)}$ is the two-level propagator with energies $\pm k(\theta)$ and uniform coupling. This is a Riemann sum limit by continuity of the convergent pulse series. Thus the discrepancy is not specific to harmonic response.
 
+# All nonzero pulse strengths and the effect of centering
+
+**Theorem.** Keep the two-band model with $0<2|t_1|<t_0'$, $0<q<\pi$, $\sigma,\omega>0$, and any finite $M_0>0$. Let $s=0$ for odd $N$ and $s=1/2$ for even $N$. For the common-origin electric-only drive,
+$$
+ G_N/N=\mathcal G_s/N+O(N^{-3/2}),\qquad 0<\mathcal G_s<\infty .       \tag{11}
+$$
+The uniform dipole gain per cell converges to the strictly positive two-level integral above. For each fixed $q$, however small, there are allowed parameters with $\mathcal G_0\ne\mathcal G_{1/2}$. The coefficient in (11) can therefore depend on whether a site or a bond lies at the center. Constants here are for fixed parameters. Equation (10) retains the advantage of explicit bounds at every length in its stated strength range.
+
+## Infinite-volume coefficients
+
+Use the infinite lattice $\mathbb Z+s$ with nearest-neighbor hopping and input $w_m=(e^{iqm}-1)/(iqm)$ with value one at zero. Let $B_s,C_s$ be the two transition blocks of the interaction-picture propagator on this lattice. Define
+$$
+ \mathcal G_s=\|K^{1/2}B_s\|_{\rm HS}^2+\|K^{1/2}C_s\|_{\rm HS}^2.
+$$
+This uses finite excitation energy without subtracting two infinite ground-state energies. The input belongs to $\ell^2$. The interaction-picture perturbation is integrable in Hilbert-Schmidt norm, so the Dyson expansion gives Hilbert-Schmidt transition blocks. Moreover its terms of order at least two sum in trace norm. Use the ideal inequality for two Hilbert-Schmidt factors and the operator norm for the rest, giving at order $j\ge2$ the bound $\|w\|_2^2 M_0^j/j!$.
+
+Here is a rate for the finite-chain approximation. Cut the two hopping bonds at the ends of the centered segment and zero the drive outside. This gives exactly the finite dynamics inside, and no interaction-picture transition outside. The cut and uncut free Hamiltonians have norm at most $k_+$. On vectors supported in $|m|\le N/4$ their powers agree up to orders strictly below $L=\lfloor N/4\rfloor$. At time $t$, the difference of the free propagators on this subspace thus has norm at most
+$$
+ 2\sum_{j\ge L}(k_+|t|)^j/j!\le 2^{1-L}e^{2k_+|t|}.
+$$
+For the central part of the interaction use this estimate on both sides of its conjugation, since the central diagonal perturbation has input and output supported there. For each tail use $\|w\mathbf1_{|m|>N/4}\|_2=O(N^{-1/2})$. The Gaussian envelope makes the difference of interaction-picture Hamiltonians $O(N^{-1/2})$ in time-integrated Hilbert-Schmidt norm. Duhamel's formula and unitarity give this same estimate for the transition blocks. In (9) we may use the infinite $K$ on the zero-extended finite blocks since its compression is exactly the open-chain matrix. The difference of squared norms is $O(N^{-1/2})$, proving the approximation in (11).
+
+## Positivity at arbitrary strength
+
+The first-order upper transition block cannot be trace class. Indeed, on matrices put $\mathcal T D=KD+DK$. With $u=\operatorname{Re} w$, $v=\operatorname{Im}w$, that block, apart from a common nonzero constant, is
+$$
+ h_+(\mathcal T)\operatorname{diag}(u)+i h_-(\mathcal T)\operatorname{diag}(v),\qquad
+ h_\pm(z)=e^{-\sigma^2(z-\omega)^2/4}\pm e^{-\sigma^2(z+\omega)^2/4}.
+$$
+This follows by integrating $e^{itK}D e^{itK}$ against the two pulse quadratures. Both matrices before multiplication by $i$ have real entries. If their complex combination were trace class, entrywise conjugation would make each trace class.
+
+The inverse of $h_-(\mathcal T)$ is bounded on both trace and Hilbert-Schmidt classes. In fact, writing $a_*=\sigma^2\omega/2$, it is
+$$
+ e^{\sigma^2(\mathcal T^2+\omega^2 I)/4}
+ \sum_{j\ge0}e^{-(2j+1)a_*\mathcal T}.
+$$
+The series converges in either operator norm because $D\mapsto e^{-tK}D e^{-tK}$ has norm at most $e^{-2tk_-}$ for $t\ge0$. Multiplication by $h_-(\mathcal T)$ telescopes. But $v_m=(1-\cos qm)/(qm)$ on the positive half-lattice is not summable. The cosine contribution converges by bounded partial sums and the harmonic contribution diverges. Consequently $\operatorname{diag}(v)$ is not trace class. This proves the first-order claim. The higher terms, being trace class, cannot cancel it. Hence $B_s\ne0$, and $K\ge k_- I$ proves strict positivity.
+
+For the uniform dipole pulse let $a(t)=ed E_0e^{-t^2/\sigma^2}\cos(\omega t)$ and consider the two-level transition amplitude as a function of the energy difference $\nu$. The odd Dyson terms have phase
+$e^{i\nu(t_1-t_2+\cdots+t_{2r+1})}$ on $t_1>\cdots>t_{2r+1}$. Their sum is entire by integrable Gaussian domination on each compact set and the factorial bound. At $\nu=-iY$ take $Y=4\pi n/(\sigma^2\omega)$ for positive integers $n$. The first term has magnitude $M_0 e^{\sigma^2(Y^2-\omega^2)/4}$. Bound the first time integral in every higher term by $M_0 e^{\sigma^2Y^2/4}$. Drop all remaining ordering conditions except those within each pair $t_{2j}>t_{2j+1}$. Each pair then costs at most
+$\|a\|_1\|a\|_\infty/Y$ by integrating the exponential of the negative time difference. Summing the geometric tail shows that it is smaller than the first term for sufficiently large $n$. Thus the amplitude is not identically zero. Its zeros cannot fill the nondegenerate energy interval sampled by the dispersive band. The dipole integral is strictly positive.
+
+## Distinguishing the two centered lattices
+
+Keep $q,\sigma,\omega$ fixed. Take $t_0'\downarrow0$ and $0<|t_1|/t_0'\to0$. Then $K/t_0'\to I$ in norm, and the interaction-picture perturbation converges in integrated Hilbert-Schmidt norm to the zero-free-Hamiltonian drive by dominated convergence. At each site the latter commutes with itself at all times. Thus, putting $A=M_0 e^{-\sigma^2\omega^2/4}$,
+$$
+ \lim\frac{\mathcal G_s}{2t_0'}
+    =\sum_{m\in\mathbb Z+s}\sin^2(A\operatorname{sinc}(qm)).          \tag{12}
+$$
+Both sums define entire functions of $A$ by square summability and uniform convergence on compact sets. Their coefficients of $A^{2r}$, $r\ge1$, are the same nonzero Taylor multiplier times $\sum_m\operatorname{sinc}^{2r}(qm)$. As $r\to\infty$ these moments tend to one on the integer lattice and zero on the shifted lattice by dominated convergence. Hence the functions differ for all sufficiently small nonzero real $A$.
+
+More precisely the first unequal coefficient occurs at $r=\lfloor\pi/q\rfloor+1$. The density $f_r$ of the sum of $2r$ independent uniforms on $[-q,q]$ is continuous, strictly positive inside $[-2rq,2rq]$ and zero at the endpoints, by convolution. Its Fourier transform is $\operatorname{sinc}^{2r}(qm)$ at frequency $m$. Periodize $e^{isx} f_r(x)$ with period $2\pi$ and evaluate its absolutely convergent Fourier series at zero. This gives the moment as $2\pi\sum_j e^{2\pi i sj} f_r(2\pi j)$. At smaller orders only $j=0$ contributes. At the stated order $2\pi<2rq<4\pi$, so the difference equals $8\pi f_r(2\pi)>0$. Having fixed a strength with distinct limits in (12), take sufficiently small positive $t_0'$ and nonzero hopping as above. This gives the asserted difference at fixed allowed parameters, without requiring a discrepancy visible at machine precision for small $q$.
+
 # Numerical example
 
 Use $\vartheta=\pi/6$, $a/\lambda=1/50$, hence $q=\pi/50$, and time units with $\omega=\Omega_0=\sigma=1$, $\kappa=0.2$. For the oscillator, (3) gives the following gains per cell in units $U_0$. The center dipole value is $1.871094$ at every length.
@@ -184,6 +239,8 @@ Use $\vartheta=\pi/6$, $a/\lambda=1/50$, hence $q=\pi/50$, and time units with $
 Here $N\mathcal E_N^{\rm el}\to113.529967$. The complete bulk error is about $-0.735866$, of which $-2e^{-1}$ is the phase effect. Under carrier phase averaging the discrepancy falls to about $-0.000107$. We chose a short pulse to make the difference visible. The same expressions apply to long pulses. For the hopping example take $t_0'=0.5$, $t_1=0.05$, $M_0=0.2$ and the same pulse timing. The transition interval is $[0.8,1.2]$, giving $b_*\ge e^{-0.01}-e^{-0.81}$ and $\ell>0.053$.
 
 The accompanying ball arithmetic verifies the rounded table, both bulk constants and the hopping lower bound. Independent checks integrate coupled coordinate equations, canonical momenta with the residual vector potential, and the occupied orbitals in real time. A separate cosine transform at up to 50,001 sites checks both limits. The asymptotic claims use (3)–(10), independently of the simulations.
+
+The additional checks use rational uniform-convolution densities for the first unequal moments. For example at $q=\pi/50$ the first unequal power of $A$ in (12) is 102. The strong-field diagnostic deliberately uses a large phase step $0.9\pi$ outside the small-step example, so finite-size differences are easier to resolve. Its finite-chain results do not prove limiting parity dependence.
 
 # Source and scope
 

@@ -14,3 +14,8 @@
 {"timestamp": "2026-12-26T14:34:29.837Z", "action": "Recomputed the long chains and checked parity."}
 {"timestamp": "2026-12-26T14:34:50.744Z", "action": "Tested canonical evolution with the residual potential and an incorrect final momentum."}
 {"timestamp": "2026-12-26T14:35:35.505Z", "action": "Clarified the pulse range and prepared the issue, README and work log."}
+{"timestamp": "2026-12-26T14:49:13+00:00", "action": "Preserved the initial version after identifying the overlap with #9187 at the pre-submission search."}
+{"timestamp": "2026-12-26T14:49:47+00:00", "action": "Checked the infinite-volume argument and parity dependence separately."}
+{"timestamp": "2026-12-26T14:53:50+00:00", "action": "Wrote the all-strength hopping theorem with a boundary rate, noncancellation argument and centering result."}
+{"timestamp": "2026-12-26T14:55:57+00:00", "action": "Separated the new results from the overlapping oscillator comparison and incorporated the extra diagnostics."}
+{"timestamp": "2026-12-26T14:56:17+00:00", "action": "Reran the five checks on the final submission files and confirmed matching output."}
